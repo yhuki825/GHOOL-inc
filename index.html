@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHOOL株式会社 | 理想の空間から、確かな未来を築く</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans:    ['Inter', 'Noto Sans JP', 'sans-serif'],
+                        serif:   ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark:      '#080E1C',
+                            navy:      '#0D1526',
+                            slate:     '#1A2440',
+                            gold:      '#C9A84C',
+                            goldLight: '#EDD98A',
+                            goldDim:   '#7A6025',
+                            accent:    '#3A506B',
+                            muted:     '#8A96A8',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up':   'fadeInUp 1s ease-out forwards',
+                        'fade-in':      'fadeIn 1.2s ease-out forwards',
+                        'subtle-zoom':  'subtleZoom 22s infinite alternate ease-in-out',
+                        'line-grow':    'lineGrow 1.4s ease-out forwards',
+                        'float':        'float 6s ease-in-out infinite',
+                        'pulse-slow':   'pulseSlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%':   { opacity: '0', transform: 'translateY(36px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%':   { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        subtleZoom: {
+                            '0%':   { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        lineGrow: {
+                            '0%':   { width: '0%' },
+                            '100%': { width: '100%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%':      { transform: 'translateY(-10px)' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '0.6' },
+                            '50%':      { opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ============================================================
+           カスタムスタイル
+        ============================================================ */
+
+        /* テキストグラデーション */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #EDD98A 0%, #C9A84C 45%, #8A6020 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ゴールドグラデーション背景 */
+        .bg-gradient-gold {
+            background: linear-gradient(135deg, #C9A84C 0%, #8A6020 100%);
+        }
+
+        /* ガラスカード */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* ガラスカード（明るめ） */
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        /* スクロール reveal アニメーション */
+        .reveal {
+            opacity: 0;
+            transform: translateY(44px);
+            transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1),
+                        transform 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ノイズテクスチャオーバーレイ */
+        .noise-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+        }
+
+        /* ゴールドボーダーグロー */
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.12), 0 0 60px rgba(201, 168, 76, 0.06);
+        }
+
+        /* ナビゲーションリンクのアンダーライン */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #C9A84C, #EDD98A);
+            transition: width 0.35s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* プログレスバーアニメーション */
+        .progress-bar {
+            width: 0%;
+            transition: width 1.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .progress-bar.animated { width: var(--target-width); }
+
+        /* スクロールインジケーター */
+        @keyframes scrollLine {
+            0%   { transform: translateY(-100%); opacity: 0; }
+            40%  { opacity: 1; }
+            100% { transform: translateY(200%); opacity: 0; }
+        }
+        .scroll-line-inner {
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        /* セクション区切りの斜めライン */
+        .section-divider {
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+        }
+
+        /* カードホバーシャドウ */
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 168, 76, 0.25);
+        }
+        .service-card { transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease; }
+
+        /* 装飾的な縦線 */
+        .vertical-line {
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #C9A84C, transparent);
+        }
+
+        /* テーブル行ホバー */
+        .table-row:hover .table-label { color: #EDD98A; }
+        .table-row { transition: background 0.25s ease; }
+        .table-row:hover { background: rgba(201, 168, 76, 0.04); }
+
+        /* フォントセリフ見出し */
+        .heading-serif { font-family: 'Playfair Display', serif; }
+
+        /* ゴールドドット */
+        .gold-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #C9A84C;
+            flex-shrink: 0;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #080E1C; }
+        ::-webkit-scrollbar-thumb { background: #C9A84C40; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C9A84C80; }
+
+        /* selection */
+        ::selection { background: #C9A84C; color: #080E1C; }
+    </style>
+</head>
+
+<body class="bg-brand-dark text-gray-100 font-sans overflow-x-hidden">
+
+    <!-- ============================================================
+         ヘッダーナビゲーション
+    ============================================================ -->
+    <header id="mainHeader"
+            class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-5 px-6 md:px-14 flex justify-between items-center">
+        <!-- ロゴ -->
+        <a href="#" class="flex items-center space-x-3 group">
+            <div class="w-10 h-10 rounded-lg bg-gradient-gold flex items-center justify-center shadow-lg shadow-brand-gold/20 group-hover:scale-105 transition-transform duration-300">
+                <span class="text-brand-dark font-bold text-xl tracking-wider heading-serif">G</span>
+            </div>
+            <div class="flex flex-col leading-none">
+                <span class="text-white font-bold text-lg tracking-[0.2em]">GHOOL</span>
+                <span class="text-[10px] text-brand-gold tracking-[0.25em] uppercase mt-1">Real Estate</span>
+            </div>
+        </a>
+
+        <!-- デスクトップメニュー -->
+        <nav class="hidden md:flex items-center space-x-10 text-[11px] tracking-[0.2em] font-medium text-brand-muted uppercase">
+            <a href="#about"     class="nav-link hover:text-white transition-colors duration-300">Vision</a>
+            <a href="#services"  class="nav-link hover:text-white transition-colors duration-300">Services</a>
+            <a href="#strengths" class="nav-link hover:text-white transition-colors duration-300">Strengths</a>
+            <a href="#company"   class="nav-link hover:text-white transition-colors duration-300">Company</a>
+        </nav>
+
+        <!-- モバイルメニューボタン -->
+        <button id="mobileMenuBtn"
+                class="md:hidden text-white hover:text-brand-gold transition-colors duration-300"
+                aria-label="メニューを開く">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </header>
+
+    <!-- モバイルドロワー -->
+    <div id="mobileDrawer"
+         class="fixed inset-0 bg-brand-dark/97 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center space-y-10">
+        <button id="closeDrawerBtn" class="absolute top-6 right-6 text-white hover:text-brand-gold transition-colors duration-300">
+            <i class="fa-solid fa-xmark text-2xl"></i>
+        </button>
+        <!-- 装飾ライン -->
+        <div class="absolute left-1/2 top-0 h-full w-[1px] vertical-line opacity-20 pointer-events-none"></div>
+
+        <a href="#about"     class="text-white hover:text-brand-gold transition-colors duration-300 text-2xl tracking-[0.3em] uppercase font-light" onclick="closeDrawer()">Vision</a>
+        <a href="#services"  class="text-white hover:text-brand-gold transition-colors duration-300 text-2xl tracking-[0.3em] uppercase font-light" onclick="closeDrawer()">Services</a>
+        <a href="#strengths" class="text-white hover:text-brand-gold transition-colors duration-300 text-2xl tracking-[0.3em] uppercase font-light" onclick="closeDrawer()">Strengths</a>
+        <a href="#company"   class="text-white hover:text-brand-gold transition-colors duration-300 text-2xl tracking-[0.3em] uppercase font-light" onclick="closeDrawer()">Company</a>
+    </div>
+
+
+    <!-- ============================================================
+         ヒーローセクション
+    ============================================================ -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden noise-overlay">
+
+        <!-- 背景画像 -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/85 to-brand-dark/40 z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-brand-dark/60 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1920&auto=format&fit=crop"
+                 alt="Luxury Real Estate"
+                 class="w-full h-full object-cover animate-subtle-zoom opacity-35 select-none pointer-events-none">
+        </div>
+
+        <!-- 装飾グロー -->
+        <div class="absolute top-1/3 right-1/3 w-[500px] h-[500px] rounded-full bg-brand-gold/8 blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[350px] h-[350px] rounded-full bg-brand-accent/15 blur-[120px] pointer-events-none"></div>
+
+        <!-- コンテンツ -->
+        <div class="container mx-auto px-6 md:px-14 z-20 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-24 pb-16">
+
+            <!-- 左：メッセージ -->
+            <div class="lg:col-span-7 space-y-8 animate-fade-in-up">
+                <!-- バッジ -->
+                <div class="inline-flex items-center space-x-2.5 bg-brand-slate/50 border border-brand-gold/25 px-5 py-2.5 rounded-full backdrop-blur-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse-slow"></span>
+                    <span class="text-[11px] text-brand-goldLight tracking-[0.25em] font-medium">GHOOL REAL ESTATE CO., LTD.</span>
+                </div>
+
+                <!-- 見出し -->
+                <div class="space-y-2">
+                    <h1 class="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-white heading-serif">
+                        理想の空間から、
+                    </h1>
+                    <h1 class="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight heading-serif">
+                        <span class="text-gradient-gold">確かな未来</span>を築く。
+                    </h1>
+                </div>
+
+                <!-- サブコピー -->
+                <p class="text-brand-muted text-base md:text-lg leading-[2] max-w-lg font-light">
+                    賃貸仲介、注文住宅のプランニング、そして投資用不動産のコンサルティングまで——
+                    あらゆる不動産取引において、最高のパートナーであり続けます。
+                </p>
+
+                <!-- CTAボタン -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#services"
+                       class="group relative px-8 py-4 rounded-lg bg-gradient-gold text-brand-dark font-semibold text-sm tracking-[0.15em] overflow-hidden shadow-xl shadow-brand-gold/15 hover:shadow-brand-gold/30 transition-all duration-400">
+                        <span class="relative z-10">事業内容を見る</span>
+                        <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    </a>
+                    <a href="#about"
+                       class="px-8 py-4 rounded-lg border border-white/15 hover:border-brand-gold/60 text-brand-muted hover:text-white text-sm tracking-[0.15em] font-medium transition-all duration-300">
+                        私たちのビジョン
+                    </a>
+                </div>
+
+                <!-- 統計バー -->
+                <div class="flex items-center space-x-8 pt-4 border-t border-white/8">
+                    <div class="space-y-1">
+                        <p class="text-2xl font-bold text-white heading-serif">港区</p>
+                        <p class="text-[11px] text-brand-muted tracking-wider">主要拠点エリア</p>
+                    </div>
+                    <div class="h-10 w-[1px] vertical-line opacity-30"></div>
+                    <div class="space-y-1">
+                        <p class="text-2xl font-bold text-white heading-serif">3領域</p>
+                        <p class="text-[11px] text-brand-muted tracking-wider">コアサービス</p>
+                    </div>
+                    <div class="h-10 w-[1px] vertical-line opacity-30"></div>
+                    <div class="space-y-1">
+                        <p class="text-2xl font-bold text-white heading-serif">One-Stop</p>
+                        <p class="text-[11px] text-brand-muted tracking-wider">総合サポート</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右：ビジュアルカード -->
+            <div class="lg:col-span-5 hidden lg:flex justify-end animate-fade-in [animation-delay:0.4s]">
+                <div class="relative w-full max-w-sm">
+                    <!-- メインカード -->
+                    <div class="relative rounded-2xl overflow-hidden gold-glow border border-brand-gold/15">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop"
+                             alt="Modern Luxury Residence"
+                             class="w-full h-[480px] object-cover"
+                             onerror="this.src='https://placehold.co/800x1000/1A2440/C9A84C?text=GHOOL'">
+                        <!-- グラデーションオーバーレイ -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent"></div>
+                        <!-- ボトムテキスト -->
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <p class="text-[10px] text-brand-gold tracking-[0.3em] uppercase mb-1">Premium Selection</p>
+                            <p class="text-white font-semibold text-sm tracking-wide">妥協なき価値提案</p>
+                        </div>
+                    </div>
+
+                    <!-- フローティングバッジ -->
+                    <div class="absolute -bottom-5 -left-8 glass-card-light p-4 rounded-xl gold-glow animate-float">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-gold/15 flex items-center justify-center text-brand-gold">
+                                <i class="fa-solid fa-crown text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-brand-muted tracking-wider">Standard of</p>
+                                <p class="text-sm font-bold text-white">GHOOL</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 装飾ドット -->
+                    <div class="absolute -top-4 -right-4 w-20 h-20 opacity-20">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="2" fill="#C9A84C"/>
+                            <circle cx="30" cy="10" r="2" fill="#C9A84C"/>
+                            <circle cx="50" cy="10" r="2" fill="#C9A84C"/>
+                            <circle cx="70" cy="10" r="2" fill="#C9A84C"/>
+                            <circle cx="10" cy="30" r="2" fill="#C9A84C"/>
+                            <circle cx="30" cy="30" r="2" fill="#C9A84C"/>
+                            <circle cx="50" cy="30" r="2" fill="#C9A84C"/>
+                            <circle cx="70" cy="30" r="2" fill="#C9A84C"/>
+                            <circle cx="10" cy="50" r="2" fill="#C9A84C"/>
+                            <circle cx="30" cy="50" r="2" fill="#C9A84C"/>
+                            <circle cx="50" cy="50" r="2" fill="#C9A84C"/>
+                            <circle cx="70" cy="50" r="2" fill="#C9A84C"/>
+                            <circle cx="10" cy="70" r="2" fill="#C9A84C"/>
+                            <circle cx="30" cy="70" r="2" fill="#C9A84C"/>
+                            <circle cx="50" cy="70" r="2" fill="#C9A84C"/>
+                            <circle cx="70" cy="70" r="2" fill="#C9A84C"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スクロールインジケーター -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-3 z-20">
+            <span class="text-[10px] text-brand-muted tracking-[0.3em] uppercase">Scroll</span>
+            <div class="w-[1px] h-14 overflow-hidden bg-white/10 relative">
+                <div class="scroll-line-inner absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-brand-gold to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         ビジョンセクション
+    ============================================================ -->
+    <section id="about" class="py-28 relative overflow-hidden">
+        <!-- 背景 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-dark via-brand-navy to-brand-dark pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-brand-gold/5 blur-[160px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 md:px-14 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+                <!-- 左：メッセージ -->
+                <div class="lg:col-span-7 space-y-10 reveal">
+                    <!-- セクションラベル -->
+                    <div class="flex items-center space-x-4">
+                        <div class="h-[1px] w-10 bg-brand-gold opacity-60"></div>
+                        <span class="text-[11px] text-brand-gold tracking-[0.3em] font-medium uppercase">Our Vision</span>
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight heading-serif leading-snug">
+                        未来の資産価値を<br>最大化する。
+                    </h2>
+
+                    <p class="text-brand-muted leading-[2] text-base md:text-lg font-light">
+                        私たち「GHOOL株式会社」は、単にお客様へ住まいを引き合わせるだけの仲介業者ではありません。
+                        移り変わるライフステージ、多様化する資産管理の手法——その変化の激しい現代において、
+                        お客様一人ひとりに最適な不動産を選択し、持続的な価値を提供すること。それが私たちの使命です。
+                    </p>
+
+                    <!-- 代表者メッセージ -->
+                    <div class="relative pl-8 py-4">
+                        <div class="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-brand-gold via-brand-gold/60 to-transparent"></div>
+                        <p class="text-[11px] text-brand-gold font-medium tracking-[0.25em] uppercase mb-3">代表者メッセージ</p>
+                        <p class="text-xl md:text-2xl font-bold text-white heading-serif leading-snug mb-4">
+                            誠実、そして本質的な不動産取引の実現へ
+                        </p>
+                        <p class="text-brand-muted text-sm leading-[1.9] max-w-lg">
+                            賃貸から注文住宅、投資用物件まで、お客様の一生に寄り添うパートナーシップを築きます。
+                            東京都港区を拠点とし、常に市場の先を読み、最善の選択肢をご提案いたします。
+                        </p>
+                        <p class="text-sm text-brand-muted/70 mt-4 tracking-wider">代表取締役　大場 雅俊</p>
+                    </div>
+                </div>
+
+                <!-- 右：ビジュアル -->
+                <div class="lg:col-span-5 reveal [transition-delay:0.25s]">
+                    <div class="relative group">
+                        <!-- 背景シャドウ -->
+                        <div class="absolute inset-0 bg-brand-gold rounded-2xl transform translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500 opacity-20 -z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop"
+                             alt="Luxury interior design"
+                             class="rounded-2xl w-full h-[400px] object-cover shadow-2xl border border-white/8"
+                             onerror="this.src='https://placehold.co/800x600/1A2440/C9A84C?text=Modern+Interior'">
+
+                        <!-- オーバーレイラベル -->
+                        <div class="absolute top-5 right-5 glass-card px-4 py-2 rounded-full">
+                            <p class="text-[10px] text-brand-goldLight tracking-[0.25em] uppercase">GHOOL — Premium Selection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         サービスセクション
+    ============================================================ -->
+    <section id="services" class="py-28 relative overflow-hidden">
+        <!-- 背景 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-dark to-brand-navy pointer-events-none"></div>
+        <div class="absolute top-1/2 left-0 w-[500px] h-[500px] rounded-full bg-brand-accent/6 blur-[150px] pointer-events-none"></div>
+        <div class="absolute top-1/2 right-0 w-[400px] h-[400px] rounded-full bg-brand-gold/5 blur-[130px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 md:px-14 relative z-10">
+
+            <!-- セクションタイトル -->
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                    <div class="h-[1px] w-10 bg-brand-gold opacity-60"></div>
+                    <span class="text-[11px] text-brand-gold tracking-[0.3em] font-medium uppercase">Our Services</span>
+                    <div class="h-[1px] w-10 bg-brand-gold opacity-60"></div>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight heading-serif mb-6">事業内容</h2>
+                <p class="text-brand-muted text-sm md:text-base leading-[1.9] font-light">
+                    GHOOL株式会社は、3つのコア領域を軸に、<br>お客様のあらゆる不動産ニーズに対し
+                    専門性の高いプロデュースを行います。
+                </p>
+            </div>
+
+            <!-- サービスカードグリッド -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- 賃貸仲介 -->
+                <div class="service-card glass-card rounded-2xl p-8 flex flex-col h-full group reveal cursor-default">
+                    <!-- アイコン -->
+                    <div class="w-14 h-14 rounded-xl bg-brand-gold/10 border border-brand-gold/15 flex items-center justify-center text-brand-gold mb-7 group-hover:scale-110 group-hover:bg-brand-gold/20 transition-all duration-400">
+                        <i class="fa-solid fa-house-chimney-window text-xl"></i>
+                    </div>
+                    <!-- 番号 -->
+                    <span class="text-[11px] text-brand-gold/50 tracking-[0.3em] font-medium mb-3">01</span>
+                    <h3 class="text-xl font-bold text-white mb-4 group-hover:text-brand-goldLight transition-colors duration-300 heading-serif">
+                        高品質な賃貸仲介
+                    </h3>
+                    <p class="text-brand-muted text-sm leading-[1.9] mb-7 flex-grow">
+                        都心の上質なマンションからファミリー向けレジデンスまで、お客様のライフスタイルに寄り添った
+                        最適な物件を厳選してご案内。丁寧かつ迅速なサポートを徹底します。
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-brand-muted border-t border-white/6 pt-5">
+                        <li class="flex items-center space-x-2.5">
+                            <span class="gold-dot"></span>
+                            <span>都心のハイクラス物件を網羅</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <span class="gold-dot"></span>
+                            <span>スムーズな入居手続きフォロー</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 注文住宅プランニング（中央カード：強調） -->
+                <div class="service-card relative rounded-2xl p-8 flex flex-col h-full group reveal [transition-delay:0.1s] cursor-default overflow-hidden"
+                     style="background: linear-gradient(145deg, rgba(201,168,76,0.08) 0%, rgba(26,36,64,0.6) 60%); border: 1px solid rgba(201,168,76,0.2);">
+                    <!-- 背景グロー -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="w-14 h-14 rounded-xl bg-brand-gold/20 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-7 group-hover:scale-110 transition-all duration-400 relative z-10">
+                        <i class="fa-solid fa-compass-drafting text-xl"></i>
+                    </div>
+                    <span class="text-[11px] text-brand-gold/70 tracking-[0.3em] font-medium mb-3 relative z-10">02</span>
+                    <h3 class="text-xl font-bold text-white mb-4 group-hover:text-brand-goldLight transition-colors duration-300 heading-serif relative z-10">
+                        注文住宅プランニング
+                    </h3>
+                    <p class="text-brand-muted text-sm leading-[1.9] mb-7 flex-grow relative z-10">
+                        建築家やハウスメーカーとの強固なネットワークを活かし、土地探しから設計、
+                        理想の空間設計まで一貫してプロデュース。想いを最高の形へと具現化します。
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-brand-muted border-t border-brand-gold/15 pt-5 relative z-10">
+                        <li class="flex items-center space-x-2.5">
+                            <span class="gold-dot"></span>
+                            <span>有名デザイナーや施工会社との連携</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <span class="gold-dot"></span>
+                            <span>土地選定からの総合コンサルティング</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 投資用不動産 -->
+                <div class="service-card glass-card rounded-2xl p-8 flex flex-col h-full group reveal [transition-delay:0.2s] cursor-default">
+                    <div class="w-14 h-14 rounded-xl bg-brand-gold/10 border border-brand-gold/15 flex items-center justify-center text-brand-gold mb-7 group-hover:scale-110 group-hover:bg-brand-gold/20 transition-all duration-400">
+                        <i class="fa-solid fa-chart-line text-xl"></i>
+                    </div>
+                    <span class="text-[11px] text-brand-gold/50 tracking-[0.3em] font-medium mb-3">03</span>
+                    <h3 class="text-xl font-bold text-white mb-4 group-hover:text-brand-goldLight transition-colors duration-300 heading-serif">
+                        投資用不動産コンサルティング
+                    </h3>
+                    <p class="text-brand-muted text-sm leading-[1.9] mb-7 flex-grow">
+                        中長期の資産形成を見据え、収益性と安定性のバランスが取れた投資物件を厳選。
+                        精緻なシミュレーションを重ね、最適な不動産ポートフォリオ構築をご支援します。
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-brand-muted border-t border-white/6 pt-5">
+                        <li class="flex items-center space-x-2.5">
+                            <span class="gold-dot"></span>
+                            <span>利回り・空室リスクの徹底シミュレート</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <span class="gold-dot"></span>
+                            <span>購入後の出口戦略までの伴走</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         選ばれる理由セクション
+    ============================================================ -->
+    <section id="strengths" class="py-28 relative overflow-hidden">
+        <!-- 背景 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy via-brand-dark to-brand-navy pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-brand-gold/5 blur-[150px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 md:px-14 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+                <!-- 左：パフォーマンスビジュアル -->
+                <div class="lg:col-span-5 order-2 lg:order-1 reveal">
+                    <div class="relative bg-brand-slate/60 rounded-2xl p-8 border border-white/8 shadow-2xl overflow-hidden gold-glow">
+                        <!-- 装飾 -->
+                        <div class="absolute -right-16 -top-16 w-48 h-48 bg-brand-gold/8 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-brand-accent/10 rounded-full blur-xl pointer-events-none"></div>
+
+                        <!-- タイトル -->
+                        <div class="flex items-center justify-between mb-8 pb-5 border-b border-white/8">
+                            <h4 class="text-sm font-bold text-white tracking-[0.2em] uppercase">GHOOL's Performance</h4>
+                            <span class="text-[10px] bg-brand-gold/10 text-brand-gold px-3 py-1.5 rounded-full font-medium tracking-wider">Standard</span>
+                        </div>
+
+                        <!-- プログレスバー群 -->
+                        <div class="space-y-7">
+                            <div>
+                                <div class="flex justify-between text-xs text-brand-muted mb-2.5">
+                                    <span>港区を中心とした都心ネットワーク</span>
+                                    <span class="text-brand-gold font-bold">100%</span>
+                                </div>
+                                <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                    <div class="progress-bar bg-gradient-gold h-full rounded-full" style="--target-width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-brand-muted mb-2.5">
+                                    <span>賃貸から投資までワンストップ体制</span>
+                                    <span class="text-brand-gold font-bold">100%</span>
+                                </div>
+                                <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                    <div class="progress-bar bg-gradient-gold h-full rounded-full" style="--target-width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-brand-muted mb-2.5">
+                                    <span>建築家・施工会社との提携体制</span>
+                                    <span class="text-brand-gold font-bold">95%</span>
+                                </div>
+                                <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                    <div class="progress-bar bg-gradient-gold h-full rounded-full" style="--target-width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- フッター -->
+                        <div class="mt-8 pt-6 border-t border-white/8">
+                            <p class="text-xs text-brand-muted leading-[1.8]">
+                                プロフェッショナルな総合力で、最高峰の満足を。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右：強みの説明 -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-10 reveal [transition-delay:0.2s]">
+                    <!-- セクションラベル -->
+                    <div class="flex items-center space-x-4">
+                        <div class="h-[1px] w-10 bg-brand-gold opacity-60"></div>
+                        <span class="text-[11px] text-brand-gold tracking-[0.3em] font-medium uppercase">Why Choose Us</span>
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight heading-serif leading-snug">
+                        GHOOLの強み
+                    </h2>
+
+                    <p class="text-brand-muted leading-[2] text-base font-light">
+                        不動産取引は、一生を左右する大きな分岐点です。GHOOL株式会社が誇る3つの強みは、
+                        お客様が確信を持って一歩を踏み出せるよう、盤石な基盤を提供いたします。
+                    </p>
+
+                    <!-- 強みリスト -->
+                    <div class="space-y-8">
+
+                        <div class="flex items-start space-x-5 group">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-brand-gold/10 border border-brand-gold/15 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold/20 transition-all duration-300">
+                                <span class="font-bold text-sm heading-serif">01</span>
+                            </div>
+                            <div class="pt-1">
+                                <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-goldLight transition-colors duration-300">
+                                    豊富な物件情報と都心の一等地ネットワーク
+                                </h3>
+                                <p class="text-sm text-brand-muted leading-[1.9]">
+                                    港区を中心とし、一般公開されない上質な未公開物件や高級レジデンスをスピーディーにご案内できる
+                                    独自のチャネルを保有しています。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-5 group">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-brand-gold/10 border border-brand-gold/15 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold/20 transition-all duration-300">
+                                <span class="font-bold text-sm heading-serif">02</span>
+                            </div>
+                            <div class="pt-1">
+                                <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-goldLight transition-colors duration-300">
+                                    購入からライフプラン設計までワンストップ体制
+                                </h3>
+                                <p class="text-sm text-brand-muted leading-[1.9]">
+                                    ただ探すのではなく、税理士やファイナンシャルプランナーと連携。中長期的な資金運用プランに基づき、
+                                    「損をしない不動産」をご提案します。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-5 group">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-brand-gold/10 border border-brand-gold/15 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold/20 transition-all duration-300">
+                                <span class="font-bold text-sm heading-serif">03</span>
+                            </div>
+                            <div class="pt-1">
+                                <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-goldLight transition-colors duration-300">
+                                    厳格な顧客第一主義と迅速なレスポンス
+                                </h3>
+                                <p class="text-sm text-brand-muted leading-[1.9]">
+                                    強引な営業は一切排除。徹底的なリスク情報の開示と細やかな対応により、
+                                    納得かつご満足いただけるお取引を最優先いたします。
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         会社概要セクション
+    ============================================================ -->
+    <section id="company" class="py-28 relative overflow-hidden">
+        <!-- 背景 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-dark to-brand-navy pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-0 w-[450px] h-[450px] rounded-full bg-brand-gold/5 blur-[130px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 md:px-14 relative z-10">
+
+            <!-- セクションタイトル -->
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                    <div class="h-[1px] w-10 bg-brand-gold opacity-60"></div>
+                    <span class="text-[11px] text-brand-gold tracking-[0.3em] font-medium uppercase">Company Profile</span>
+                    <div class="h-[1px] w-10 bg-brand-gold opacity-60"></div>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight heading-serif">会社概要</h2>
+            </div>
+
+            <!-- 会社概要カード -->
+            <div class="max-w-4xl mx-auto reveal">
+                <div class="glass-card-light rounded-2xl overflow-hidden border border-brand-gold/12 shadow-2xl gold-glow">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+
+                        <!-- 左：ブランドサイド -->
+                        <div class="md:col-span-4 bg-brand-slate/80 flex flex-col justify-between p-8 relative overflow-hidden">
+                            <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-brand-gold/8 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-brand-gold/5 rounded-full blur-xl pointer-events-none"></div>
+
+                            <div class="space-y-5 relative z-10">
+                                <div class="w-12 h-12 rounded-lg bg-gradient-gold flex items-center justify-center text-brand-dark shadow-lg shadow-brand-gold/20">
+                                    <i class="fa-solid fa-building text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white tracking-[0.15em] heading-serif">GHOOL</h3>
+                                    <p class="text-[10px] text-brand-gold tracking-[0.3em] mt-1.5 uppercase">Real Estate Co.</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-16 md:pt-0 relative z-10">
+                                <p class="text-xs text-brand-muted leading-[1.9]">
+                                    東京都港区を拠点に、上質で洗練された不動産体験を全国のクライアントへお届けします。
+                                </p>
+                                <div class="mt-5 h-[1px] bg-gradient-to-r from-brand-gold/40 to-transparent"></div>
+                                <p class="text-[10px] text-brand-gold/70 mt-3 tracking-[0.2em] uppercase">Since 2026</p>
+                            </div>
+                        </div>
+
+                        <!-- 右：情報テーブル -->
+                        <div class="md:col-span-8 p-8 md:p-12">
+                            <div class="space-y-0">
+
+                                <div class="table-row grid grid-cols-1 sm:grid-cols-12 gap-y-2 py-5 border-b border-white/6 px-2 rounded-lg">
+                                    <div class="sm:col-span-3 text-xs text-brand-gold font-semibold tracking-[0.2em] uppercase table-label transition-colors duration-300">会社名</div>
+                                    <div class="sm:col-span-9 text-sm text-white font-light">GHOOL株式会社</div>
+                                </div>
+
+                                <div class="table-row grid grid-cols-1 sm:grid-cols-12 gap-y-2 py-5 border-b border-white/6 px-2 rounded-lg">
+                                    <div class="sm:col-span-3 text-xs text-brand-gold font-semibold tracking-[0.2em] uppercase table-label transition-colors duration-300">事業内容</div>
+                                    <div class="sm:col-span-9 text-sm text-white font-light space-y-1.5">
+                                        <p>不動産仲介業（賃貸・売買・注文住宅・投資用不動産）</p>
+                                        <p>不動産コンサルティング・資産管理</p>
+                                        <p>住宅プロデュース・デザインプランニング</p>
+                                    </div>
+                                </div>
+
+                                <div class="table-row grid grid-cols-1 sm:grid-cols-12 gap-y-2 py-5 border-b border-white/6 px-2 rounded-lg">
+                                    <div class="sm:col-span-3 text-xs text-brand-gold font-semibold tracking-[0.2em] uppercase table-label transition-colors duration-300">代表者</div>
+                                    <div class="sm:col-span-9 text-sm text-white font-light">大場 雅俊</div>
+                                </div>
+
+                                <div class="table-row grid grid-cols-1 sm:grid-cols-12 gap-y-2 py-5 px-2 rounded-lg">
+                                    <div class="sm:col-span-3 text-xs text-brand-gold font-semibold tracking-[0.2em] uppercase table-label transition-colors duration-300">所在地</div>
+                                    <div class="sm:col-span-9 text-sm text-white font-light leading-[1.9]">
+                                        東京都港区港南4-6-5-2507
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         フッター
+    ============================================================ -->
+    <footer class="relative bg-brand-dark border-t border-white/6 py-14 px-6 overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-brand-gold/3 blur-[80px] pointer-events-none"></div>
+
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+
+                <!-- ロゴ -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-gold flex items-center justify-center shadow-lg shadow-brand-gold/15">
+                        <span class="text-brand-dark font-bold text-base heading-serif">G</span>
+                    </div>
+                    <div>
+                        <span class="text-white font-bold tracking-[0.2em] text-sm">GHOOL株式会社</span>
+                        <p class="text-[10px] text-brand-muted mt-0.5">© 2026 GHOOL Real Estate. All rights reserved.</p>
+                    </div>
+                </div>
+
+                <!-- フッターナビ -->
+                <nav class="hidden md:flex items-center space-x-8 text-[11px] text-brand-muted tracking-[0.2em] uppercase">
+                    <a href="#about"     class="hover:text-brand-gold transition-colors duration-300">Vision</a>
+                    <a href="#services"  class="hover:text-brand-gold transition-colors duration-300">Services</a>
+                    <a href="#strengths" class="hover:text-brand-gold transition-colors duration-300">Strengths</a>
+                    <a href="#company"   class="hover:text-brand-gold transition-colors duration-300">Company</a>
+                </nav>
+
+                <!-- 住所 -->
+                <div class="text-center md:text-right">
+                    <p class="text-xs text-brand-muted">〒108-0075 東京都港区港南4-6-5-2507</p>
+                    <p class="text-[11px] text-brand-gold/70 mt-1.5 tracking-wider">信頼と価値。上質な空間をプロデュース。</p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================================
+         JavaScript
+    ============================================================ -->
+    <script>
+        // ---- ヘッダースクロール制御 ----
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                header.style.background = 'rgba(8, 14, 28, 0.92)';
+                header.style.backdropFilter = 'blur(20px)';
+                header.style.webkitBackdropFilter = 'blur(20px)';
+                header.style.borderBottom = '1px solid rgba(201, 168, 76, 0.1)';
+                header.style.paddingTop = '14px';
+                header.style.paddingBottom = '14px';
+            } else {
+                header.style.background = 'transparent';
+                header.style.backdropFilter = 'none';
+                header.style.webkitBackdropFilter = 'none';
+                header.style.borderBottom = 'none';
+                header.style.paddingTop = '20px';
+                header.style.paddingBottom = '20px';
+            }
+        }, { passive: true });
+
+        // ---- モバイルドロワー制御 ----
+        const mobileMenuBtn  = document.getElementById('mobileMenuBtn');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const mobileDrawer   = document.getElementById('mobileDrawer');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileDrawer.classList.remove('translate-x-full');
+        });
+        closeDrawerBtn.addEventListener('click', () => {
+            mobileDrawer.classList.add('translate-x-full');
+        });
+        function closeDrawer() {
+            mobileDrawer.classList.add('translate-x-full');
+        }
+
+        // ---- スクロール reveal アニメーション ----
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ---- プログレスバーアニメーション ----
+        const progressObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.progress-bar').forEach(bar => {
+                        bar.classList.add('animated');
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.progress-bar').forEach(bar => {
+            const parent = bar.closest('div[class*="rounded-2xl"]') || bar.parentElement.parentElement.parentElement;
+            progressObserver.observe(parent);
+        });
+    </script>
+
+</body>
+</html>
